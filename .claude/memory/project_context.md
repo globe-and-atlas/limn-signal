@@ -1,10 +1,10 @@
 ---
-name: bandcraft — project context
+name: limn-signal — project context
 description: Core project facts for auto-loading — purpose, stack, constraints, out-of-scope
 type: project
 ---
 
-**Project:** bandcraft
+**Project:** limn-signal
 **Purpose:** [One sentence — what this does and for whom]
 **Stack:** [Brief — language, framework, key deps]
 **Deploy:** vercel

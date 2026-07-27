@@ -75,3 +75,15 @@
 **Reason**: In the Formula Lab's 6-column layout the four-band shapes were cut to `(A + B − C − D) / (A + …`, and the formula is the only thing those cards exist to communicate. Similarly the flip-card back clipped "Near-Infrared (NIR)" against a 105px cap on cards roughly three times that wide.
 
 **How to apply**: Truncation is acceptable for labels and secondary metadata, not for the formula itself. Prefer flex sizing over fixed pixel caps — the cap was invisible until measured in the browser.
+
+## 2026-07-27 — Renamed to limn-signal and hosted on GitHub Pages
+
+**Decision**: Copied the `bandcraft` working tree (git history intact) to `limn-signal`, renamed the package/repo identity, and set up GitHub Pages deployment from a `deploy.yml` workflow. Added `vite.config.ts` setting `base` to `/limn-signal/` for builds only, and `src/assets.ts` exposing `asset()`, which resolves `public/` paths against `import.meta.env.BASE_URL`.
+
+**Reason**: Pages serves a project site from `/<repo>/`, not the domain root. Vite rewrites absolute asset URLs inside CSS `url()` automatically, but a path written as a plain TypeScript string is never touched — so the 25 hardcoded `cardArt: '/cards/*.jpg'` values in `indices.ts` would each have resolved to the domain root and 404'd, leaving every index card with a broken image while the CSS-referenced background still worked. Resolving at the point of declaration means all four consumer sites, and any future one, follow the base automatically.
+
+**Kept `base: '/'` in dev** so `npm run dev` is unaffected; only `command === 'build'` gets the subpath.
+
+**How to apply**: Any new `public/` asset referenced from TypeScript goes through `asset()`. Never hardcode `/limn-signal/` — that breaks local dev. Verify a subpath deploy by serving `dist/` under a matching folder and checking for zero 4xx responses, not by reading the config.
+
+**Tagline note**: "spectral bandcraft" is retained in the title and README as the descriptive phrase; only the project/package identity became limn-signal.

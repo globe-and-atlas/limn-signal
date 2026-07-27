@@ -6,7 +6,7 @@
 #   npx promptfoo@latest view          # open results in browser
 #   npx promptfoo@latest redteam run   # run red team attack suite
 
-description: "bandcraft prompt evaluation"
+description: "limn-signal prompt evaluation"
 
 # ── Prompts ────────────────────────────────────────────────────────────────────
 # Reference prompt files or inline them here.
@@ -55,7 +55,7 @@ tests:
 # Uncomment when the project exposes an LLM endpoint to users.
 #
 # redteam:
-#   purpose: "Customer-facing AI assistant for bandcraft"
+#   purpose: "Customer-facing AI assistant for limn-signal"
 #   plugins:
 #     - prompt-injection              # core — always enable for user-facing apps
 #     - harmful:hate

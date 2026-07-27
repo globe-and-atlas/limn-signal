@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Name: `bandcraft`
+- Name: `limn-signal`
 - Profile: `frontend-app`
 - Deploy: `vercel`
 - Runtime: `node`

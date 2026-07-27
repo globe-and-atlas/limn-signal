@@ -1,3 +1,4 @@
+import { asset } from '../assets';
 import type { FamilyId } from './suits';
 
 export type BandId = 'blue' | 'green' | 'red' | 'rededge' | 'nir' | 'swir1' | 'swir2' | 'thermal';
@@ -212,7 +213,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Reveals how much healthy, dense vegetation is present. Leaves reflect NIR strongly and absorb Red for photosynthesis, so a big NIR-Red gap means healthy plant cover.',
-    cardArt: '/cards/green-tree-map.jpg',
+    cardArt: asset('/cards/green-tree-map.jpg'),
     realCaption: 'Amazon rainforest canopy near Yurimaguas, Peru — Landsat 7, NASA Earth Observatory.',
     scale: [
       { min: -1, max: -0.1, label: 'Water (and often clouds) — strongly absorbs NIR', color: '#1e3a8a' },
@@ -230,7 +231,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Advanced 3-band index! EVI incorporates the Blue band to correct for atmospheric aerosols and soil background noise, preventing signal saturation over high-density rainforest canopy.',
-    cardArt: '/cards/green-tree-map.jpg',
+    cardArt: asset('/cards/green-tree-map.jpg'),
     realCaption: 'Amazon rainforest canopy near Yurimaguas, Peru — Landsat 7, NASA Earth Observatory.',
     satelliteTag: '3-Band Atmospheric',
     scale: [
@@ -251,7 +252,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'hydro',
     categoryName: 'Hydrology & Water Quality',
     meaning: 'Reveals open water. Water absorbs NIR strongly but still reflects some Green light, the opposite of vegetation — so water shows up as the high end of this index.',
-    cardArt: '/cards/water-scanner.jpg',
+    cardArt: asset('/cards/water-scanner.jpg'),
     realCaption: 'Lake Mead, Nevada/Arizona — Landsat 8, NASA Earth Observatory.',
     scale: [
       { min: -1, max: -0.3, label: 'Built-up or very dry surfaces', color: '#475569' },
@@ -269,7 +270,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'hydro',
     categoryName: 'Hydrology & Water Quality',
     meaning: 'Replaces NIR with SWIR1 to eliminate urban built-up noise when extracting water bodies in rivers and coastal cities.',
-    cardArt: '/cards/water-scanner.jpg',
+    cardArt: asset('/cards/water-scanner.jpg'),
     realCaption: 'Lake Mead, Nevada/Arizona — Landsat 8, NASA Earth Observatory.',
     satelliteTag: 'Urban Water Extraction',
     scale: [
@@ -289,7 +290,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Sentinel-2 exclusive! Uses the specialized 705nm Red Edge band to detect early crop stress and leaf chlorophyll variations before damage is visible in NIR or Red.',
-    cardArt: '/cards/crop-health-scanner.jpg',
+    cardArt: asset('/cards/crop-health-scanner.jpg'),
     realCaption: 'Center-pivot irrigated cropland, Kansas — ASTER aboard Terra, NASA Earth Observatory.',
     satelliteTag: 'Sentinel-2 Exclusive',
     scale: [
@@ -309,7 +310,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'urban',
     categoryName: 'Urban Infrastructure',
     meaning: 'Reveals built-up surfaces. Concrete, asphalt, and rooftops reflect short-wave infrared more than they reflect NIR — the opposite of vegetation and water.',
-    cardArt: '/cards/urban-sprawl-map.jpg',
+    cardArt: asset('/cards/urban-sprawl-map.jpg'),
     realCaption: 'Palm Jumeirah and World Islands, Dubai — ISS astronaut photograph, NASA Earth Observatory.',
     scale: [
       { min: -1, max: -0.1, label: 'Water and vegetation (low built-up)', color: '#1e3a8a' },
@@ -328,7 +329,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'thermal',
     categoryName: 'Wildfires & Burn Severity',
     meaning: 'Reveals fire and burn severity. Healthy vegetation reflects NIR strongly; burned, charred ground reflects far more SWIR2 and far less NIR, so recently burned areas drop sharply on this index.',
-    cardArt: '/cards/thermal-fire-map.jpg',
+    cardArt: asset('/cards/thermal-fire-map.jpg'),
     realCaption: '2021 California wildfires — Landsat 8, NASA Earth Observatory.',
     scale: [
       { min: -1, max: -0.1, label: 'Recently burned area / bare, charred ground', color: '#dc2626' },
@@ -348,7 +349,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Corrects NDVI for bare soil brightness using an adjustment factor (L=0.5). Reliable over deserts and early-season crops.',
-    cardArt: '/cards/crop-health-scanner.jpg',
+    cardArt: asset('/cards/crop-health-scanner.jpg'),
     realCaption: 'Irrigated cropland, Kansas — NASA Earth Observatory.',
     satelliteTag: 'Soil Corrected',
     scale: [
@@ -367,7 +368,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Swaps Red for Green to measure nitrogen content and canopy chlorophyll concentration in mature crops.',
-    cardArt: '/cards/green-tree-map.jpg',
+    cardArt: asset('/cards/green-tree-map.jpg'),
     realCaption: 'Forest and agricultural canopy — Landsat 8, NASA Earth Observatory.',
     scale: [
       { min: -1, max: 0, label: 'Water and bare ground', color: '#1e3a8a' },
@@ -385,7 +386,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Eliminates soil noise during early crop seedling growth before green canopy closes.',
-    cardArt: '/cards/crop-health-scanner.jpg',
+    cardArt: asset('/cards/crop-health-scanner.jpg'),
     realCaption: 'Early-season crop fields — NASA Earth Observatory.',
     satelliteTag: 'Seedling Growth',
     scale: [
@@ -404,7 +405,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'flora',
     categoryName: 'Flora & Agriculture',
     meaning: 'Uses the Blue band to correct for atmospheric haze, smoke, and aerosols downwind of wildfires.',
-    cardArt: '/cards/green-tree-map.jpg',
+    cardArt: asset('/cards/green-tree-map.jpg'),
     realCaption: 'Smoke-affected forest canopy — NASA Earth Observatory.',
     satelliteTag: 'Smoke & Haze Corrected',
     scale: [
@@ -425,7 +426,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'hydro',
     categoryName: 'Hydrology & Water Quality',
     meaning: 'Standard ESA Copernicus algorithm! Uses Sentinel-2 Red Edge to quantify harmful cyanobacteria and toxic algal blooms in freshwater lakes.',
-    cardArt: '/cards/coastal-tide-map.jpg',
+    cardArt: asset('/cards/coastal-tide-map.jpg'),
     realCaption: 'Lake Erie algal bloom — Sentinel-2, European Space Agency.',
     satelliteTag: 'Toxic Algae Detection',
     scale: [
@@ -444,7 +445,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'hydro',
     categoryName: 'Hydrology & Water Quality',
     meaning: 'Measures suspended sediment concentration, mud discharge, and river plume clarity.',
-    cardArt: '/cards/coastal-tide-map.jpg',
+    cardArt: asset('/cards/coastal-tide-map.jpg'),
     realCaption: 'Mississippi River delta plume — NASA Earth Observatory.',
     satelliteTag: 'River Sediment',
     scale: [
@@ -463,7 +464,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'hydro',
     categoryName: 'Hydrology & Water Quality',
     meaning: 'Advanced 4-band formula that extracts shadow-free water boundaries in mountain canyons and high-rise cities.',
-    cardArt: '/cards/water-scanner.jpg',
+    cardArt: asset('/cards/water-scanner.jpg'),
     realCaption: 'Mountain river canyon — NASA Earth Observatory.',
     satelliteTag: 'Shadow Water Mapping',
     scale: [
@@ -484,7 +485,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'thermal',
     categoryName: 'Wildfires & Burn Severity',
     meaning: 'Differentiates post-fire charcoal and ash residue from dry soil and forest regrowth.',
-    cardArt: '/cards/thermal-fire-map.jpg',
+    cardArt: asset('/cards/thermal-fire-map.jpg'),
     realCaption: 'Post-wildfire ash footprint — Landsat 8, NASA Earth Observatory.',
     satelliteTag: 'Ash & Charcoal',
     scale: [
@@ -503,7 +504,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'thermal',
     categoryName: 'Wildfires & Burn Severity',
     meaning: 'Tracks forest canopy water content and drought stress. Hydrated forests have high NIR and low SWIR1.',
-    cardArt: '/cards/thermal-fire-map.jpg',
+    cardArt: asset('/cards/thermal-fire-map.jpg'),
     realCaption: 'Drought-stressed forest canopy — NASA Earth Observatory.',
     satelliteTag: 'Canopy Moisture',
     scale: [
@@ -522,7 +523,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'thermal',
     categoryName: 'Wildfires & Burn Severity',
     meaning: 'Emphasizes scorch marks and charcoal deposits in arid shrublands following intense wildfires.',
-    cardArt: '/cards/thermal-fire-map.jpg',
+    cardArt: asset('/cards/thermal-fire-map.jpg'),
     realCaption: 'Scorched shrubland — NASA Earth Observatory.',
     satelliteTag: 'Scorched Bushland',
     scale: [
@@ -542,7 +543,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'urban',
     categoryName: 'Urban Infrastructure',
     meaning: 'Maps commercial building density and industrial sprawl using high SWIR2 reflection over rooftops.',
-    cardArt: '/cards/urban-sprawl-map.jpg',
+    cardArt: asset('/cards/urban-sprawl-map.jpg'),
     realCaption: 'Metropolitan industrial zone — NASA Earth Observatory.',
     satelliteTag: 'Commercial Density',
     scale: [
@@ -561,7 +562,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'urban',
     categoryName: 'Urban Infrastructure',
     meaning: 'Advanced 4-band index combining vegetation, water, and built-up formulas into a single urban sprawl indicator.',
-    cardArt: '/cards/urban-sprawl-map.jpg',
+    cardArt: asset('/cards/urban-sprawl-map.jpg'),
     realCaption: 'Urban sprawl expansion — NASA Earth Observatory.',
     satelliteTag: 'Urban Sprawl',
     scale: [
@@ -581,7 +582,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'urban',
     categoryName: 'Urban Infrastructure',
     meaning: 'Advanced 3-band index using thermal infrared to distinguish city concrete from surrounding bare agricultural soil.',
-    cardArt: '/cards/urban-sprawl-map.jpg',
+    cardArt: asset('/cards/urban-sprawl-map.jpg'),
     realCaption: 'Metropolitan concrete vs farmland boundary — NASA Earth Observatory.',
     satelliteTag: 'Concrete vs Soil',
     scale: [
@@ -602,7 +603,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'thermal',
     categoryName: 'Thermal Heat Islands',
     meaning: 'Landsat-8 TIRS exclusive! Measures brightness temperature in Celsius/Fahrenheit to map Urban Heat Islands (UHI).',
-    cardArt: '/cards/infrared-heat-map.jpg',
+    cardArt: asset('/cards/infrared-heat-map.jpg'),
     realCaption: 'Urban Heat Island temperature grid — Landsat 8 TIRS, NASA Earth Observatory.',
     satelliteTag: 'Landsat TIRS Exclusive',
     scale: [
@@ -622,7 +623,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'thermal',
     categoryName: 'Thermal Heat Islands',
     meaning: 'Classifies urban heat island intensity into 6 health risk zones (Normal, Moderate, Extreme).',
-    cardArt: '/cards/infrared-heat-map.jpg',
+    cardArt: asset('/cards/infrared-heat-map.jpg'),
     realCaption: 'Metropolitan heat stress zone map — NASA Earth Observatory.',
     satelliteTag: 'Heat Stress Zones',
     scale: [
@@ -643,7 +644,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'terrain',
     categoryName: 'Soils, Geology & Snow',
     meaning: 'Standard NASA Cryosphere index! Distinguishes mountain snow and ice from clouds and bright rocks.',
-    cardArt: '/cards/elevation-topo-card.jpg',
+    cardArt: asset('/cards/elevation-topo-card.jpg'),
     realCaption: 'Himalayan mountain snowpack — MODIS Terra, NASA Earth Observatory.',
     satelliteTag: 'Snow & Glaciers',
     scale: [
@@ -662,7 +663,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'terrain',
     categoryName: 'Soils, Geology & Snow',
     meaning: 'Advanced 4-band UN FAO standard for monitoring agricultural topsoil exposure, tilling, and desertification.',
-    cardArt: '/cards/dirt-slope-card.jpg',
+    cardArt: asset('/cards/dirt-slope-card.jpg'),
     realCaption: 'Tilled agricultural soil — NASA Earth Observatory.',
     satelliteTag: 'Soil Erosion',
     scale: [
@@ -682,7 +683,7 @@ export const INDEX_RECIPES: IndexRecipe[] = [
     suit: 'terrain',
     categoryName: 'Soils, Geology & Snow',
     meaning: 'Used by geologists to map clay, alunite, and kaolinite mineral deposits from space.',
-    cardArt: '/cards/dirt-slope-card.jpg',
+    cardArt: asset('/cards/dirt-slope-card.jpg'),
     realCaption: 'Geological clay deposit formation — ASTER Terra, NASA Earth Observatory.',
     satelliteTag: 'Geological Minerals',
     scale: [

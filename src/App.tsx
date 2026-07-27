@@ -17,10 +17,20 @@ import FlippableBandCard from './FlippableBandCard';
 import FormulaLab from './FormulaLab';
 import ModalShell from './ModalShell';
 import SatelliteModal, { type SatelliteModalId } from './SatelliteModal';
+import IndexDeckAlternatives, { type IndexDeckOption } from './IndexDeckAlternatives';
 
 type CombineResult =
   | { kind: 'match'; recipe: IndexRecipe }
   | { kind: 'mismatch'; selected: BandId[]; reason: string };
+
+function getRequestedDeckView(): IndexDeckOption | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const option = params.get('index-deck-option');
+  if (option === 'field-station' || option === 'mission-control' || option === 'spectrum' || option === 'atlas-grid' || option === 'notebook') return option;
+  if (params.get('index-deck-options') === 'gallery') return 'gallery';
+  return null;
+}
 
 function EquationBandCard({ bandId, satelliteMode }: { bandId: BandId; satelliteMode: SatelliteMode }) {
   const band = getBandForMode(bandId, satelliteMode);
@@ -39,7 +49,8 @@ function EquationBandCard({ bandId, satelliteMode }: { bandId: BandId; satellite
 }
 
 export default function App() {
-  const [hasEnteredGame, setHasEnteredGame] = useState(false);
+  const [alternativeView] = useState<IndexDeckOption | null>(() => getRequestedDeckView());
+  const [hasEnteredGame, setHasEnteredGame] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('start') === 'workbench');
   const [satelliteMode, setSatelliteMode] = useState<SatelliteMode>('all');
   const [selectedBandIds, setSelectedBandIds] = useState<BandId[]>([]);
   const [result, setResult] = useState<CombineResult | null>(null);
@@ -109,6 +120,10 @@ export default function App() {
     evaluateCombination(recipe.bands);
   };
 
+  if (alternativeView) {
+    return <IndexDeckAlternatives option={alternativeView} />;
+  }
+
   if (!hasEnteredGame) {
     return (
       <main className="relic-title-screen">
@@ -117,8 +132,8 @@ export default function App() {
         <div className="title-screen-copy">
           <span className="title-screen-overline">A GLOBE & ATLAS GAME OF SPECTRAL BANDCRAFT</span>
           <h1>LIMN<br /><em>SIGNAL</em></h1>
-          <p><strong>Multispectral Remote Sensing & Index Workbench.</strong> Explore twenty-five proven scientific satellite indices (NDVI, EVI, NDWI, MNDWI, NDRE, NDBI, NBR, AWEI, BSI, IBI, LST, and 14 more) across 5 environmental domains through sensor-aware band roles, documented formulas, and illustrative teaching scenes.</p>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', margin: '1rem 0' }}>
+          <p><strong>Multispectral Remote Sensing & Index Workbench.</strong> Explore twenty-five proven scientific satellite indices across 5 environmental domains through sensor-aware band roles, documented formulas, and illustrative teaching scenes.</p>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.35rem', margin: '0.8rem 0' }}>
             <span className="sensor-chip" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.3)' }}>SENTINEL-2 MSI · 10–20m</span>
             <span className="sensor-chip" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.3)' }}>LANDSAT 8 OLI/TIRS · 30–100m</span>
             <span className="sensor-chip" style={{ background: 'rgba(34, 197, 94, 0.15)', color: '#22c55e', border: '1px solid rgba(34, 197, 94, 0.3)' }}>25 PROVEN SATELLITE INDICES</span>
@@ -172,6 +187,9 @@ export default function App() {
             <button className="btn-small" type="button" onClick={() => setIsFieldGuideOpen(true)}>
               Field Guide & Specs
             </button>
+            <a className="btn-small deck-alternatives-entry" href="/?index-deck-options=gallery" title="Explore five alternative Index Deck layouts">
+              5 alternative UIs
+            </a>
             <button className="btn-small header-reset-btn" type="button" onClick={resetProgress}>
               Reset Session
             </button>
@@ -357,8 +375,8 @@ export default function App() {
           <section className="side-panel right sidebar-panel">
             {workspaceMode === 'guided' ? (
               <div className="discovery-log-panel">
-                <div className="discovery-log-title-group" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginBottom: '0.6rem' }}>
-                  <div className="discovery-log-title" style={{ fontSize: '0.95rem', fontWeight: 800 }}>
+                <div className="discovery-log-title-group">
+                  <div className="discovery-log-title">
                     Scientific Index Library (25)
                   </div>
 
@@ -384,7 +402,7 @@ export default function App() {
                   </div>
 
                   {/* Category Filter Badges */}
-                  <div className="index-category-bar" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '2px' }}>
+                  <div className="index-category-bar">
                     <button
                       type="button"
                       className={`btn-small chip-filter ${indexCategory === 'all' ? 'active-cat' : ''}`}
@@ -436,7 +454,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="discovery-log-category-sections" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div className="discovery-log-category-sections" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {[
                     { id: 'flora', label: '🌿 Flora & Agriculture', count: 7 },
                     { id: 'hydro', label: '💧 Hydrology & Water Quality', count: 5 },
@@ -454,8 +472,29 @@ export default function App() {
 
                     return (
                       <div key={cat.id} className="category-section">
-                        <div className="category-header" style={{ fontSize: '0.78rem', fontWeight: 800, color: '#38bdf8', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '3px', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                          {cat.label} ({recipesInCat.length})
+                        <div className="category-header" style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          color: '#38bdf8',
+                          borderBottom: '1px solid rgba(56, 189, 248, 0.22)',
+                          paddingBottom: '4px',
+                          marginBottom: '6px',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.04em'
+                        }}>
+                          <span>{cat.label}</span>
+                          <span style={{
+                            fontSize: '0.6rem',
+                            background: 'rgba(56, 189, 248, 0.15)',
+                            color: '#38bdf8',
+                            padding: '1px 6px',
+                            borderRadius: '10px',
+                            border: '1px solid rgba(56, 189, 248, 0.3)',
+                            fontWeight: 800
+                          }}>{recipesInCat.length}</span>
                         </div>
                         <div className="discovery-log-grid">
                           {recipesInCat.map(recipe => {

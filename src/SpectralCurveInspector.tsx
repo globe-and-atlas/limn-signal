@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BANDS, getBand, type BandId, type IndexRecipe } from './data/indices';
 
 interface SpectralCurveInspectorProps {
@@ -138,8 +139,23 @@ const SPECTRAL_PROFILES: Record<string, { title: string; curve: CurvePoint[]; po
 export default function SpectralCurveInspector({ recipe }: SpectralCurveInspectorProps) {
   const profile = SPECTRAL_PROFILES[recipe.id] || SPECTRAL_PROFILES.ndvi;
 
+  const [isCompactViewport, setIsCompactViewport] = useState(
+    () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches
+  );
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const mediaQuery = window.matchMedia('(max-width: 640px)');
+    const updateViewport = () => setIsCompactViewport(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener('change', updateViewport);
+    return () => mediaQuery.removeEventListener('change', updateViewport);
+  }, []);
+
   // SVG Chart Dimensions
-  const SVG_W = 680;
+  // Match the wide desktop chart card so the SVG can use its horizontal space
+  // while keeping the reflectance curve's proportions intact.
+  const SVG_W = isCompactViewport ? 420 : 1000;
   const SVG_H = 170;
   const PAD_L = 45;
   const PAD_R = 25;
@@ -201,7 +217,12 @@ export default function SpectralCurveInspector({ recipe }: SpectralCurveInspecto
       </div>
 
       <div className="svg-chart-container">
-        <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="spectral-svg">
+        <svg
+          viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+          className="spectral-svg"
+          role="img"
+          aria-label={`${profile.title} reflectance curve`}
+        >
           <defs>
             <linearGradient id="curveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.25" />

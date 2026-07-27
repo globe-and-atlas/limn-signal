@@ -190,7 +190,7 @@ export default function FieldGuideModal({ onClose }: FieldGuideModalProps) {
                 </div>
 
                 <p className="field-guide-credits">
-                  Card art throughout Bandcraft is NASA Earth Observatory imagery, which is public domain.
+                  Card art throughout Limn Signal is NASA Earth Observatory imagery, which is public domain.
                 </p>
               </>
             ) : tab === 'index' ? (
@@ -330,7 +330,7 @@ export default function FieldGuideModal({ onClose }: FieldGuideModalProps) {
             ) : (
               <div className="field-guide-related-formulas">
                 <p className="field-guide-related-intro">
-                  These are real, standard indices — but they aren't clickable band combinations in Bandcraft, because each one uses the exact same bands as an index already above. The mechanic here resolves "which index?" purely from which bands you select, so two formulas can't share one band pair. That's not a gap — it's the lesson: <strong>the same two numbers can answer a different question depending on the formula you apply to them.</strong>
+                  These are real, standard indices — but they aren't clickable band combinations in Limn Signal, because each one uses the exact same bands as an index already above. The mechanic here resolves "which index?" purely from which bands you select, so two formulas can't share one band pair. That's not a gap — it's the lesson: <strong>the same two numbers can answer a different question depending on the formula you apply to them.</strong>
                 </p>
                 {RELATED_FORMULAS.map(formula => {
                   const sharedRecipe = INDEX_RECIPES.find(r => r.id === formula.sharesBandsWith)!;

@@ -1,4 +1,4 @@
-# Memory Index — bandcraft
+# Memory Index — limn-signal
 
 ## Project
 - [Project context](project_context.md) — purpose, stack, key constraints (populated at bootstrap)

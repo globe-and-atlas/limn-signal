@@ -1,14 +1,14 @@
 {
-  "name": "bandcraft",
+  "name": "limn-signal",
   "private": true,
   "version": "0.1.0",
   "description": "An interactive satellite band math and remote-sensing lab for AP Environmental Science.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/globe-and-atlas/bandcraft.git"
+    "url": "https://github.com/globe-and-atlas/limn-signal.git"
   },
   "bugs": {
-    "url": "https://github.com/globe-and-atlas/bandcraft/issues"
+    "url": "https://github.com/globe-and-atlas/limn-signal/issues"
   },
   "type": "module",
   "scripts": {
@@ -22,6 +22,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
+    "playwright": "^1.62.0",
     "typescript": "^7.0.2",
     "vite": "^7.3.6",
     "vitest": "^4.1.10"
