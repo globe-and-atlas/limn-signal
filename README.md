@@ -2,6 +2,8 @@
 
 *A Globe & Atlas game of spectral bandcraft.*
 
+**▶ Play it: [globe-and-atlas.github.io/limn-signal](https://globe-and-atlas.github.io/limn-signal/)**
+
 Limn Signal is an interactive remote-sensing lab for AP Environmental Science (APES). Students combine sensor band roles, evaluate documented spectral-index formulas, compare Sentinel-2 MSI and Landsat-8 OLI/TIRS band numbering, and inspect the physical reasoning behind each result.
 
 It is a standalone educational project in the Globe & Atlas / Limn-Atlas ecosystem.
@@ -25,6 +27,21 @@ npm run dev
 ```
 
 Then open the local Vite URL shown in the terminal.
+
+## Deployment
+
+Pushing to `main` builds and publishes to GitHub Pages via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), gated behind the
+same typecheck, unit tests, and build that CI runs.
+
+Because Pages serves a project site from `/limn-signal/` rather than the domain
+root, `vite.config.ts` sets `base` accordingly for builds only — dev stays on
+`/`. Vite rewrites absolute URLs it finds in CSS `url()`, but **a path written
+as a plain TypeScript string is never rewritten**. Any asset in `public/`
+referenced from TypeScript must go through `asset()` in
+[`src/assets.ts`](src/assets.ts), which resolves it against
+`import.meta.env.BASE_URL`. Hardcoding `/limn-signal/` anywhere would break
+local dev.
 
 ## Verify
 
